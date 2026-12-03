@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import org.axonframework.commandhandling.gateway.CommandGateway;
-import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import tn.stationski.registration.RegistrationMessages.ListRegistrations;
+import tn.stationski.registration.RegistrationMessages.RegistrationList;
 import tn.stationski.registration.RegistrationMessages.RegisterSkier;
 import tn.stationski.registration.RegistrationMessages.RegistrationRow;
 
@@ -52,8 +52,8 @@ class RegistrationController {
     @GetMapping
     List<RegistrationRow> list() {
         try {
-            return queries.query(new ListRegistrations(), ResponseTypes.multipleInstancesOf(RegistrationRow.class))
-                    .orTimeout(5, TimeUnit.SECONDS).join();
+            return queries.query(new ListRegistrations(), RegistrationList.class)
+                    .orTimeout(5, TimeUnit.SECONDS).join().rows();
         } catch (java.util.concurrent.CompletionException ex) {
             log.warn("Registration query failed", ex);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Projection indisponible", ex);
