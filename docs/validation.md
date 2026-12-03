@@ -4,7 +4,7 @@
 
 1. Démarrer la stack et lancer `bash scripts/test-demo.sh`. Noter l'ID du cours affiché.
 2. Lancer `bash scripts/test-outages.sh ID_DU_COURS`. Importer `outage-report.json` dans l'onglet **Tests**. Le rapport affiche le résultat réel avant, pendant et après l'arrêt du service cours puis de son MySQL (`200 → 503 → 200`).
-3. Ouvrir GitHub sur [la branche et ses commits](https://github.com/yassine-mathlouthi/Micro-service/commits/microservices/), le Kanban Jira et les outils depuis la page Station Ski. Déposer le support sur Classroom avant l'échéance.
+3. Ouvrir GitHub sur [la branche et ses commits](https://github.com/yassine-mathlouthi/Micro-service/commits/microservices/), le Kanban Jira et les outils depuis la page Station Ski. Ouvrir [le support HTML](support.html) dans un navigateur, l'imprimer en PDF et le déposer sur Classroom avant l'échéance.
 
 ## Démo
 
