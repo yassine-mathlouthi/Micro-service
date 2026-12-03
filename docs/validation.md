@@ -28,7 +28,7 @@
 
 ## Jira et excellence
 
-**Jira** : créer un projet Kanban et lier les commits aux tickets avec leurs URL. Tickets simples à présenter : Architecture Spring Cloud, CRUD skieurs/cours, Inscriptions CQRS, Résilience et reprise, Observabilité, Interface et tests.
+**Jira** : créer un projet Kanban, importer [les six tickets CSV](jira-tickets.csv) ou les saisir à la main, puis ajouter les liens des commits correspondants.
 
 **Excellence** : montrer séparément le CRUD avec recherche/filtre, la page de tests et une analyse SonarQube.
 
