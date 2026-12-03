@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: station-ski
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: [api-gateway:8080, skier-service:8081, registration-service:8083]
+    dns_sd_configs:
+      - names: [course-service]
+        type: A
+        port: 8082
