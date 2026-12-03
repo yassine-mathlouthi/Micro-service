@@ -14,7 +14,7 @@ docker compose up -d --build
 
 Ouvrir **[Station Ski](http://localhost:8080)**. Attendre que les trois services métier apparaissent dans [Eureka](http://localhost:8761), avec deux instances de `COURSE-SERVICE`.
 
-Avec Podman, remplacer `docker compose` par `podman compose` et utiliser `CONTAINER_ENGINE=podman` pour le script de panne.
+Avec Podman, utiliser `podman compose` et `CONTAINER_ENGINE=podman` pour le script de panne. Si les vérifications de santé échouent avec `crun` / `oom_score_adj`, démarrer avec `START_CONDITION=service_started podman compose up -d --build`, puis attendre Eureka.
 
 ```bash
 bash scripts/test-demo.sh            # crée les données de démo et affiche l'ID du cours
