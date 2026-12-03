@@ -12,4 +12,6 @@ public final class RegistrationMessages {
                                   String skierName, String courseName) {}
 
     public record ListRegistrations() {}
+
+    public record RegistrationRow(String id, long skierId, long courseId, String skierName, String courseName) {}
 }
