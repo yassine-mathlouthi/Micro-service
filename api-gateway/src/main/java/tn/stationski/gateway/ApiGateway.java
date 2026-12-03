@@ -5,11 +5,22 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
+import org.springframework.web.server.WebFilter;
 
 @SpringBootApplication
 public class ApiGateway {
     public static void main(String[] args) {
         SpringApplication.run(ApiGateway.class, args);
+    }
+
+    @Bean
+    WebFilter browserHeaders() {
+        return (exchange, chain) -> {
+            var headers = exchange.getResponse().getHeaders();
+            headers.set("X-Content-Type-Options", "nosniff");
+            headers.set("X-Frame-Options", "DENY");
+            return chain.filter(exchange);
+        };
     }
 
     @Bean
