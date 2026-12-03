@@ -8,15 +8,19 @@ import java.util.concurrent.TimeUnit;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import tn.stationski.registration.RegistrationMessages.ListRegistrations;
 import tn.stationski.registration.RegistrationMessages.RegisterSkier;
+import tn.stationski.registration.RegistrationMessages.RegistrationRow;
 
 @RestController
 @RequestMapping("/api/registrations")
 class RegistrationController {
+    private static final Logger log = LoggerFactory.getLogger(RegistrationController.class);
     private final Catalog catalog;
     private final CommandGateway commands;
     private final QueryGateway queries;
@@ -39,17 +43,19 @@ class RegistrationController {
             commands.send(command).orTimeout(5, TimeUnit.SECONDS).join();
             return Map.of("id", id);
         } catch (java.util.concurrent.CompletionException ex) {
+            log.warn("Registration command was not confirmed", ex);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                     "Commande non confirmée. Réessayez avec les mêmes identifiants.", ex);
         }
     }
 
     @GetMapping
-    List<RegistrationView> list() {
+    List<RegistrationRow> list() {
         try {
-            return queries.query(new ListRegistrations(), ResponseTypes.multipleInstancesOf(RegistrationView.class))
+            return queries.query(new ListRegistrations(), ResponseTypes.multipleInstancesOf(RegistrationRow.class))
                     .orTimeout(5, TimeUnit.SECONDS).join();
         } catch (java.util.concurrent.CompletionException ex) {
+            log.warn("Registration query failed", ex);
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Projection indisponible", ex);
         }
     }
