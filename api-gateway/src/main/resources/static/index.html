@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Station Ski</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/tests.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="label">Validation microservices</p><h1>Station Ski</h1></div>
+      <nav aria-label="Outils">
+        <a href="/swagger-ui/index.html" target="_blank" rel="noopener">Swagger</a>
+        <a href="http://localhost:8761" target="_blank" rel="noopener">Eureka</a>
+        <a href="http://localhost:8024" target="_blank" rel="noopener">Axon</a>
+        <a href="http://localhost:3000/d/station-ski/station-ski" target="_blank" rel="noopener">Grafana</a>
+        <a href="http://localhost:9411" target="_blank" rel="noopener">Zipkin</a>
+      </nav>
+    </header>
+    <nav class="tabs" aria-label="Pages">
+      <button type="button" data-page="catalog" aria-pressed="true">Station</button>
+      <button type="button" data-page="validation" aria-pressed="false">Tests</button>
+    </nav>
+    <div id="catalog">
+      <p id="notice" role="status"></p>
+      <div class="grid">
+        <section>
+          <h2>Skieurs</h2>
+          <form id="skiers-form">
+            <input name="firstName" placeholder="Prénom" aria-label="Prénom" maxlength="80" required>
+            <input name="lastName" placeholder="Nom" aria-label="Nom" maxlength="80" required>
+            <input name="city" placeholder="Ville" aria-label="Ville" maxlength="80" required>
+            <button>Ajouter</button><button type="reset" hidden>Annuler</button>
+          </form>
+          <input id="skiers-search" type="search" placeholder="Rechercher un skieur" aria-label="Rechercher un skieur">
+          <ul id="skiers-list"></ul>
+        </section>
+        <section>
+          <h2>Cours</h2>
+          <form id="courses-form">
+            <input name="name" placeholder="Nom du cours" aria-label="Nom du cours" maxlength="100" required>
+            <select name="level" aria-label="Niveau du cours">
+              <option value="1">Débutant</option><option value="2">Intermédiaire</option><option value="3">Avancé</option>
+            </select>
+            <button>Ajouter</button><button type="reset" hidden>Annuler</button>
+          </form>
+          <select id="courses-filter" aria-label="Filtrer par niveau">
+            <option value="">Tous les niveaux</option><option value="1">Débutant</option>
+            <option value="2">Intermédiaire</option><option value="3">Avancé</option>
+          </select>
+          <ul id="courses-list"></ul>
+        </section>
+      </div>
+      <section>
+        <h2>Inscriptions</h2>
+        <form id="registrations-form">
+          <select name="skierId" aria-label="Skieur" required></select>
+          <select name="courseId" aria-label="Cours" required></select>
+          <button>Inscrire</button>
+          <button id="refresh" class="secondary" type="button">Actualiser</button>
+        </form>
+        <ul id="registrations-list"></ul>
+      </section>
+    </div>
+    <div id="validation" hidden>
+      <section>
+        <h2>Tests en direct</h2>
+        <label>ID du cours <input id="course-id" type="number" min="1" value="1"></label>
+        <div class="actions">
+          <button data-test="check">Vérifier le service</button>
+          <button data-test="balance">Équilibrage</button>
+          <button data-test="rate">Limite 5/s</button>
+          <button data-test="slow">Latence &gt; 5 s</button>
+          <button data-test="invalid">Réponse incorrecte</button>
+          <button data-test="network">Erreur réseau</button>
+          <button data-test="unavailable">Circuit breaker</button>
+        </div>
+        <p id="test-status" role="status">Choisissez un test.</p>
+        <ul id="test-results"></ul>
+      </section>
+      <section>
+        <h2>Pannes réelles et reprise</h2>
+        <label>Importer le rapport de <code>scripts/test-outages.sh</code>
+          <input id="report" type="file" accept=".json,application/json">
+        </label>
+        <ul id="outage-results" aria-live="polite"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
