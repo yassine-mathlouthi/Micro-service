@@ -20,6 +20,7 @@
         <module>api-gateway</module>
         <module>skier-service</module>
         <module>course-service</module>
+        <module>registration-service</module>
     </modules>
     <dependencyManagement>
         <dependencies>
