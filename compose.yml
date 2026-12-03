@@ -1,0 +1,147 @@
+name: station-ski
+
+x-java: &java
+  restart: on-failure
+  mem_limit: 600m
+
+x-cloud-env: &cloud-env
+  CONFIG_URL: http://config-server:8888
+  EUREKA_URL: http://discovery-server:8761/eureka/
+  ZIPKIN_URL: http://zipkin:9411/api/v2/spans
+
+x-db: &db
+  image: mysql:8.4
+  restart: unless-stopped
+  command: --innodb-buffer-pool-size=64M
+  healthcheck:
+    test: ["CMD-SHELL", "mysql --protocol=TCP -h 127.0.0.1 -u ski -pski $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null"]
+    interval: 5s
+    timeout: 3s
+    retries: 24
+
+x-db-env: &db-env
+  MYSQL_ROOT_PASSWORD: local-demo-root
+  MYSQL_USER: ski
+  MYSQL_PASSWORD: ski
+
+services:
+  config-server:
+    <<: *java
+    build: { context: ., args: { SERVICE: config-server } }
+    ports: ["127.0.0.1:8888:8888"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ': </dev/tcp/127.0.0.1/8888'"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+
+  discovery-server:
+    <<: *java
+    build: { context: ., args: { SERVICE: discovery-server } }
+    ports: ["127.0.0.1:8761:8761"]
+
+  api-gateway:
+    <<: *java
+    build: { context: ., args: { SERVICE: api-gateway } }
+    environment: *cloud-env
+    depends_on:
+      config-server: { condition: service_healthy }
+      discovery-server: { condition: service_started }
+    ports: ["127.0.0.1:8080:8080"]
+
+  skier-service:
+    <<: *java
+    build: { context: ., args: { SERVICE: skier-service } }
+    environment:
+      <<: *cloud-env
+      DB_URL: jdbc:mysql://skier-db:3306/skiers
+    depends_on:
+      config-server: { condition: service_healthy }
+      skier-db: { condition: service_healthy }
+
+  course-service:
+    <<: *java
+    build: { context: ., args: { SERVICE: course-service } }
+    deploy: { replicas: 2 }
+    environment:
+      <<: *cloud-env
+      DB_URL: jdbc:mysql://course-db:3306/courses
+      SPRING_PROFILES_ACTIVE: demo
+    depends_on:
+      config-server: { condition: service_healthy }
+      course-db: { condition: service_healthy }
+
+  registration-service:
+    <<: *java
+    build: { context: ., args: { SERVICE: registration-service } }
+    environment:
+      <<: *cloud-env
+      DB_URL: jdbc:mysql://registration-db:3306/registrations
+      AXON_URL: axon-server:8124
+      SPRING_PROFILES_ACTIVE: demo
+    depends_on:
+      config-server: { condition: service_healthy }
+      registration-db: { condition: service_healthy }
+      axon-server: { condition: service_started }
+
+  skier-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      MYSQL_DATABASE: skiers
+    volumes: ["skier-data:/var/lib/mysql"]
+
+  course-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      MYSQL_DATABASE: courses
+    volumes: ["course-data:/var/lib/mysql"]
+
+  registration-db:
+    <<: *db
+    environment:
+      <<: *db-env
+      MYSQL_DATABASE: registrations
+    volumes: ["registration-data:/var/lib/mysql"]
+
+  axon-server:
+    image: axoniq/axonserver:2024.2.1
+    environment:
+      AXONIQ_AXONSERVER_STANDALONE: "true"
+      JAVA_TOOL_OPTIONS: -Xms128m -Xmx512m
+    ports: ["127.0.0.1:8024:8024"]
+    volumes: ["axon-data:/axonserver/data", "axon-events:/axonserver/events"]
+
+  zipkin:
+    image: openzipkin/zipkin:3
+    ports: ["127.0.0.1:9411:9411"]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro,Z"]
+
+  grafana:
+    image: grafana/grafana:12.0.2
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./ops/grafana/provisioning:/etc/grafana/provisioning:ro,Z
+      - ./ops/grafana/dashboards:/var/lib/grafana/dashboards:ro,Z
+
+  sonarqube:
+    profiles: [quality]
+    image: sonarqube:community
+    ports: ["127.0.0.1:9000:9000"]
+    volumes: ["sonar-data:/opt/sonarqube/data", "sonar-extensions:/opt/sonarqube/extensions"]
+
+volumes:
+  skier-data:
+  course-data:
+  registration-data:
+  axon-data:
+  axon-events:
+  sonar-data:
+  sonar-extensions:
