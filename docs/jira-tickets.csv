@@ -1,0 +1,7 @@
+Summary,Issue Type,Description
+Architecture Spring Cloud,Task,Configurer Config Server Eureka et API Gateway.
+CRUD skieurs et cours,Task,Créer les deux services et leurs bases MySQL.
+Inscriptions CQRS,Task,Vérifier les références par Feign puis projeter les événements Axon dans MySQL.
+Résilience et reprise,Task,Tester retry limite circuit breaker et reprise après arrêt.
+Observabilité,Task,Afficher les métriques dans Grafana et les traces dans Zipkin.
+Interface et tests,Task,Préparer la recherche le filtre et les scénarios visuels.
