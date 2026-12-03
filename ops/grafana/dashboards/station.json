@@ -1,0 +1,27 @@
+{
+  "uid": "station-ski",
+  "title": "Station Ski",
+  "schemaVersion": 40,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "Requêtes / seconde",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "sum by (application) (rate(http_server_requests_seconds_count{uri=~\"/api/.*\"}[1m]))", "legendFormat": "{{application}}" }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Fallbacks depuis le démarrage",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "station_lookup_fallback_total", "legendFormat": "{{dependency}}" }]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "Disponibilité des instances",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "up{job=\"station-ski\"}", "legendFormat": "{{instance}}" }]
+    }
+  ]
+}
