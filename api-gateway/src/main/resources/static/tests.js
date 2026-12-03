@@ -38,6 +38,7 @@ for (const button of buttons) {
     status.textContent = 'Test en cours…';
     try {
       let passed;
+      if (['balance', 'rate'].includes(test)) await new Promise(resolve => setTimeout(resolve, 1000));
       if (test === 'check') {
         passed = show('Lecture du cours', await probe(course), 200);
       } else if (test === 'balance') {
