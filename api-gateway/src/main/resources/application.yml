@@ -1,0 +1,10 @@
+server.port: 8080
+spring:
+  application.name: api-gateway
+  config.import: configserver:${CONFIG_URL:http://localhost:8888}
+springdoc.swagger-ui:
+  disable-swagger-default-url: true
+  urls:
+    - { name: Skieurs, url: /docs/skiers }
+    - { name: Cours, url: /docs/courses }
+    - { name: Inscriptions, url: /docs/registrations }

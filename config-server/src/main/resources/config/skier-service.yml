@@ -1,0 +1,10 @@
+server.port: 8081
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/skiers}?connectTimeout=2000&socketTimeout=4000
+    username: ${DB_USER:ski}
+    password: ${DB_PASSWORD:ski}
+    hikari.connection-timeout: 2000
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: update

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Station Ski — Support de validation</title>
+<style>
+  body { max-width: 56rem; margin: 3rem auto; padding: 0 1rem; font: 16px system-ui, sans-serif; color: #142438; }
+  h1 { margin-bottom: .2rem; font-size: 2.4rem; }
+  h2 { font-size: 1.1rem; color: #174e82; }
+  section { border-top: 1px solid #cedae6; margin-top: 1.25rem; }
+  p { line-height: 1.5; }
+</style>
+<header>
+  <h1>Station Ski</h1>
+  <p>TP Architecture des composants · GL5 · Spring Cloud</p>
+</header>
+<section>
+  <h2>Architecture</h2>
+  <p>Interface → API Gateway → Skieurs, Cours, Inscriptions.<br>
+    Config Server centralise les réglages. Eureka découvre les services.
+    Chaque service métier possède un MySQL. Cours tourne sur deux instances.</p>
+</section>
+<section>
+  <h2>Inscrire un skieur</h2>
+  <p>Inscriptions vérifie le skieur et le cours via OpenFeign. Axon traite la commande et publie un événement.
+    Le projecteur MySQL alimente la lecture ; la même paire skieur/cours ne produit pas de doublon.</p>
+</section>
+<section>
+  <h2>Pannes et reprise</h2>
+  <p>3 tentatives espacées de 500 ms · délai de lecture 5 s · limite de 5 appels/s.
+    En cas de panne, le fallback renvoie 503 et n’envoie pas la commande. Le circuit reteste après 8 s.</p>
+</section>
+<section>
+  <h2>Démo</h2>
+  <p>CRUD, recherche, filtre et inscription → équilibrage et tests visuels → rapport de panne réelle (200 → 503 → 200).
+    Mesures dans Grafana, traces dans Zipkin, événements dans Axon.</p>
+  <p><a href="https://github.com/yassine-mathlouthi/Micro-service/tree/microservices">Dépôt et commits</a> · Kanban Jira · SonarQube</p>
+</section>
+</html>
