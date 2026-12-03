@@ -7,6 +7,7 @@ import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import tn.stationski.registration.RegistrationMessages.ListRegistrations;
+import tn.stationski.registration.RegistrationMessages.RegistrationRow;
 import tn.stationski.registration.RegistrationMessages.SkierRegistered;
 
 @Component
@@ -24,7 +25,10 @@ class RegistrationProjector {
     }
 
     @QueryHandler
-    public List<RegistrationView> list(ListRegistrations query) {
-        return registrations.findAll(Sort.by("id"));
+    public List<RegistrationRow> list(ListRegistrations query) {
+        return registrations.findAll(Sort.by("id")).stream()
+                .map(row -> new RegistrationRow(row.getId(), row.getSkierId(), row.getCourseId(),
+                        row.getSkierName(), row.getCourseName()))
+                .toList();
     }
 }
