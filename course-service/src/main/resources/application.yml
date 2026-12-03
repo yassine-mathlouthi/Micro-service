@@ -1,0 +1,3 @@
+spring:
+  application.name: course-service
+  config.import: configserver:${CONFIG_URL:http://localhost:8888}
