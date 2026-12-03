@@ -1,12 +1,12 @@
 package tn.stationski.registration;
 
-import java.util.List;
 import org.axonframework.config.ProcessingGroup;
 import org.axonframework.eventhandling.EventHandler;
 import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import tn.stationski.registration.RegistrationMessages.ListRegistrations;
+import tn.stationski.registration.RegistrationMessages.RegistrationList;
 import tn.stationski.registration.RegistrationMessages.RegistrationRow;
 import tn.stationski.registration.RegistrationMessages.SkierRegistered;
 
@@ -25,10 +25,11 @@ class RegistrationProjector {
     }
 
     @QueryHandler
-    public List<RegistrationRow> list(ListRegistrations query) {
-        return registrations.findAll(Sort.by("id")).stream()
+    public RegistrationList list(ListRegistrations query) {
+        var rows = registrations.findAll(Sort.by("id")).stream()
                 .map(row -> new RegistrationRow(row.getId(), row.getSkierId(), row.getCourseId(),
                         row.getSkierName(), row.getCourseName()))
                 .toList();
+        return new RegistrationList(rows);
     }
 }
