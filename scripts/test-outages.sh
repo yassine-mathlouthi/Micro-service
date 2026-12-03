@@ -10,7 +10,13 @@ results=()
 stopped=
 
 compose() { "$engine" compose "$@"; }
-restore() { if [[ -n $stopped ]]; then compose start "$stopped"; fi; }
+restore() {
+  if [[ -n $stopped ]]; then
+    local containers=()
+    mapfile -t containers < <(compose ps -a -q "$stopped")
+    ((${#containers[@]})) && "$engine" start "${containers[@]}"
+  fi
+}
 trap restore EXIT
 trap 'exit 1' INT TERM
 
