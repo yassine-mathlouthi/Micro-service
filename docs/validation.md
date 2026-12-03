@@ -43,4 +43,4 @@ mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
   -Dsonar.projectKey=station-ski -Dsonar.host.url=http://localhost:9000
 ```
 
-Ne pas ajouter le token au dépôt.
+Ouvrir [le résultat de l'analyse](http://localhost:9000/dashboard?id=station-ski). Ne pas ajouter le token au dépôt.
