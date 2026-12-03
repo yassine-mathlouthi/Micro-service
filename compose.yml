@@ -45,7 +45,7 @@ services:
     build: { context: api-gateway/target, dockerfile: ../../Dockerfile }
     environment: *cloud-env
     depends_on:
-      config-server: { condition: service_healthy }
+      config-server: { condition: "${START_CONDITION:-service_healthy}" }
       discovery-server: { condition: service_started }
     ports: ["127.0.0.1:8080:8080"]
 
@@ -56,8 +56,8 @@ services:
       <<: *cloud-env
       DB_URL: jdbc:mysql://skier-db:3306/skiers
     depends_on:
-      config-server: { condition: service_healthy }
-      skier-db: { condition: service_healthy }
+      config-server: { condition: "${START_CONDITION:-service_healthy}" }
+      skier-db: { condition: "${START_CONDITION:-service_healthy}" }
 
   course-service:
     <<: *java
@@ -68,8 +68,8 @@ services:
       DB_URL: jdbc:mysql://course-db:3306/courses
       SPRING_PROFILES_ACTIVE: demo
     depends_on:
-      config-server: { condition: service_healthy }
-      course-db: { condition: service_healthy }
+      config-server: { condition: "${START_CONDITION:-service_healthy}" }
+      course-db: { condition: "${START_CONDITION:-service_healthy}" }
 
   registration-service:
     <<: *java
@@ -80,8 +80,8 @@ services:
       AXON_URL: axon-server:8124
       SPRING_PROFILES_ACTIVE: demo
     depends_on:
-      config-server: { condition: service_healthy }
-      registration-db: { condition: service_healthy }
+      config-server: { condition: "${START_CONDITION:-service_healthy}" }
+      registration-db: { condition: "${START_CONDITION:-service_healthy}" }
       axon-server: { condition: service_started }
 
   skier-db:
