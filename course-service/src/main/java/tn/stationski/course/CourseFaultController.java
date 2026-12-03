@@ -1,5 +1,6 @@
 package tn.stationski.course;
 
+import io.swagger.v3.oas.annotations.Hidden;
 import java.util.Map;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
@@ -8,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Profile("demo")
 @RestController
+@Hidden
 @RequestMapping("/demo/course")
 class CourseFaultController {
     @GetMapping("/{scenario}")
