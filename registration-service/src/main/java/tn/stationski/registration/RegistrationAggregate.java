@@ -10,6 +10,7 @@ import org.axonframework.spring.stereotype.Aggregate;
 import tn.stationski.registration.RegistrationMessages.RegisterSkier;
 import tn.stationski.registration.RegistrationMessages.SkierRegistered;
 
+// AGRÉGAT / AGGREGATE : la même paire skieur-cours ne produit qu'un événement d'inscription.
 @Aggregate
 public class RegistrationAggregate {
     @AggregateIdentifier

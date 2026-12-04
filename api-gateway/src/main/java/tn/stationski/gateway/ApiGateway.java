@@ -25,6 +25,7 @@ public class ApiGateway {
 
     @Bean
     RouteLocator routes(RouteLocatorBuilder builder) {
+        // LOAD BALANCER : lb:// utilise Eureka pour trouver les instances et Spring Cloud pour en choisir une.
         return builder.routes()
                 .route("skiers", r -> r.path("/api/skiers", "/api/skiers/**").uri("lb://skier-service"))
                 .route("courses", r -> r.path("/api/courses", "/api/courses/**").uri("lb://course-service"))

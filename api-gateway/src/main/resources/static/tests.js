@@ -27,6 +27,7 @@ function show(label, response, expected, timingOk = true) {
   return pass;
 }
 
+// TESTS VISUELS : les boutons font de vrais appels et affichent le statut et la durée.
 for (const button of buttons) {
   button.addEventListener('click', async () => {
     const test = button.dataset.test;

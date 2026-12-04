@@ -10,6 +10,7 @@ import tn.stationski.registration.RegistrationMessages.RegistrationList;
 import tn.stationski.registration.RegistrationMessages.RegistrationRow;
 import tn.stationski.registration.RegistrationMessages.SkierRegistered;
 
+// CQRS / PROJECTION : l'événement alimente MySQL ; @QueryHandler lit cette vue.
 @Component
 @ProcessingGroup("registrations")
 class RegistrationProjector {

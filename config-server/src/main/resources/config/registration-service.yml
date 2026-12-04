@@ -20,6 +20,7 @@ axon:
     events: jackson
     messages: jackson
   eventhandling.processors.registrations.mode: tracking
+# RÉSILIENCE / REPRISE : 3 tentatives, pause de 500 ms, 5 requêtes/s et nouvel essai du circuit après 8 s.
 resilience4j:
   retry.configs.default:
     max-attempts: 3
