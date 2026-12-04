@@ -42,6 +42,7 @@ await_status() {
   return 1
 }
 
+# TEST PANNE / REPRISE : arrête et relance le composant, puis vérifie 200 → 503 → 200.
 outage() {
   local service=$1 test=$2
   await_status 200

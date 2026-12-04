@@ -30,6 +30,7 @@ class ResilientLookup {
     }
 
     <T> T get(String dependency, Supplier<T> request) {
+        // RESILIENCE4J : limite → circuit breaker → retry sur la lecture REST, jamais sur la commande Axon.
         CircuitBreaker breaker = breakers.circuitBreaker(dependency);
         Supplier<T> attempts = Retry.decorateSupplier(retries.retry(dependency), () -> {
             try {
@@ -54,6 +55,7 @@ class ResilientLookup {
     }
 
     private <T> T fallback(String dependency, CircuitBreaker breaker, RuntimeException cause) {
+        // FALLBACK / MICROMETER : compte l'échec et renvoie 503, pas de faux succès.
         metrics.counter("station.lookup.fallback", "dependency", dependency).increment();
         throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
                 dependency + " indisponible — circuit " + breaker.getState() + ". Réessayez plus tard.", cause);

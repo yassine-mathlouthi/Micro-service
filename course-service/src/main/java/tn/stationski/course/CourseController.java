@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+// REST API : expose le CRUD des cours sous /api/courses.
 @RestController
 @RequestMapping("/api/courses")
 class CourseController {
@@ -31,6 +32,7 @@ class CourseController {
 
     @GetMapping("/{id}")
     ResponseEntity<Course> get(@PathVariable long id) {
+        // LOAD BALANCER : cet en-tête permet au test de distinguer les deux instances.
         return ResponseEntity.ok().header("X-Instance", instance).body(find(id));
     }
 
