@@ -17,6 +17,7 @@ import tn.stationski.registration.RegistrationMessages.RegistrationList;
 import tn.stationski.registration.RegistrationMessages.RegisterSkier;
 import tn.stationski.registration.RegistrationMessages.RegistrationRow;
 
+// REST API / CQRS : POST envoie une commande, GET interroge la projection.
 @RestController
 @RequestMapping("/api/registrations")
 class RegistrationController {
@@ -34,6 +35,7 @@ class RegistrationController {
     @PostMapping
     @ResponseStatus(HttpStatus.ACCEPTED)
     Map<String, String> register(@Valid @RequestBody Input input) {
+        // PANNE : si un appel REST échoue, on n'envoie pas la commande à Axon.
         var skier = catalog.skier(input.skierId());
         var course = catalog.course(input.courseId());
         String id = input.skierId() + "-" + input.courseId();

@@ -1,6 +1,7 @@
 name: station-ski
 
 x-java: &java
+  # PANNE / REDÉMARRAGE : Compose relance le processus Java s'il quitte en erreur.
   restart: on-failure
   mem_limit: 600m
 
@@ -62,6 +63,7 @@ services:
   course-service:
     <<: *java
     build: { context: course-service/target, dockerfile: ../../Dockerfile }
+    # LOAD BALANCER : deux instances du même service, une seule base Cours.
     deploy: { replicas: 2 }
     environment:
       <<: *cloud-env
