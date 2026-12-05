@@ -43,4 +43,4 @@ mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
   -Dsonar.projectKey=station-ski -Dsonar.host.url=http://localhost:9000
 ```
 
-Ouvrir [le résultat de l'analyse](http://localhost:9000/dashboard?id=station-ski). Ne pas ajouter le token au dépôt.
+Ouvrir [le résultat de l'analyse](http://localhost:9000/dashboard?id=station-ski). `mvn verify` génère le rapport JaCoCo que SonarQube importe automatiquement. La couverture mesure les tests Maven, pas les scénarios visuels ni les scripts de panne. Ne pas ajouter le token au dépôt.
